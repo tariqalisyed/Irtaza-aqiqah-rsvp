@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aqiqah Celebration of Syed Irtaza Ali</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#eef0e2;--bg2:#f5ecdc;--card:#ffffff;--paper:#fffdf8;--ink:#2c3a2e;--text:#3f5043;--mute:#6d7a6f;--sage:#5f7f64;--sage-d:#3f5f45;--gold:#b98f4a;--line:#e3dfcc;--soft:#e5ebe3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2))}
+.wrap{max-width:900px;margin:0 auto;padding:22px 14px 60px}
+
+/* ---------- Invitation card ---------- */
+.invite{position:relative;background:var(--card);border-radius:28px;padding:44px 28px 36px;text-align:center;
+  box-shadow:0 14px 44px rgba(80,90,60,.12)}
+.corner{position:absolute;width:44px;height:44px;color:#e3d3ab}
+.corner.tl{top:14px;left:14px}.corner.tr{top:14px;right:14px;transform:scaleX(-1)}
+.corner.bl{bottom:14px;left:14px;transform:scaleY(-1)}.corner.br{bottom:14px;right:14px;transform:scale(-1,-1)}
+.moon{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:#f4f6ef;border:1px solid #e3dcc0;display:grid;place-items:center}
+.bism{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.9rem;line-height:1.5;color:var(--gold);margin:0 0 4px}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.92rem;font-weight:600;color:var(--sage);margin:0}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--ink);line-height:1.05;
+  font-size:clamp(2.6rem,9vw,4.4rem);margin:12px 0 18px}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin-bottom:20px}
+.divider i{display:block;width:76px;height:1px;background:linear-gradient(90deg,transparent,#d9c38f)}
+.divider i:last-child{transform:scaleX(-1)}
+.lead{max-width:600px;margin:0 auto 28px;color:var(--text);font-size:1.05rem}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:0 3px 12px rgba(80,90,60,.06)}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--sage-d)}
+.tile small{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;font-weight:700;color:var(--gold)}
+.tile strong{display:block;color:var(--ink);font-weight:600;font-size:1rem;line-height:1.3;margin:2px 0}
+.tile span{display:block;font-size:.8rem;color:var(--mute)}
+
+/* ---------- RSVP form ---------- */
+.card{background:var(--card);border-radius:24px;padding:26px;margin-top:20px;box-shadow:0 14px 44px rgba(80,90,60,.10)}
+.card h2{font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--ink);margin:0 0 4px;text-align:center}
+.sub{text-align:center;color:var(--mute);margin:0 0 8px;font-size:.92rem}
+label{display:block;font-weight:600;font-size:.88rem;color:var(--ink);margin:16px 0 6px}
+.req{color:#b9776b}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choices label{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;font-weight:600;background:var(--paper)}
+.choices input{display:none}
+.choices label:has(input:checked){background:var(--sage);color:#fff;border-color:var(--sage)}
+.note{margin:12px 0 0;padding:14px 16px;background:var(--soft);border-radius:14px;color:var(--sage-d);font-size:.9rem;font-style:italic;text-align:center}
+button{background:var(--sage);color:#fff;border:0;border-radius:999px;padding:15px 26px;font:700 1rem "Plus Jakarta Sans",sans-serif;cursor:pointer;margin-top:22px;width:100%}
+button:hover{background:var(--sage-d)}button:disabled{opacity:.5}
+.err{color:#b9776b;font-weight:600;margin-top:10px;text-align:center}
+.done{text-align:center;padding:14px 0}
+.done h2{color:var(--sage-d)}
+.link{background:none;color:var(--sage-d);text-decoration:underline;width:auto;padding:0;margin-top:14px}
+.hide{display:none!important}
+.hp{position:absolute;left:-9999px}
+
+@media(max-width:760px){.info{grid-template-columns:1fr}.invite{padding:40px 18px 32px}}
+@media(max-width:480px){.row{grid-template-columns:1fr}.corner{width:32px;height:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Invitation ===== -->
+  <header class="invite">
+    <svg class="corner tl" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 42V2h40M10 42V10h32"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
+    <svg class="corner tr" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 42V2h40M10 42V10h32"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
+    <svg class="corner bl" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 42V2h40M10 42V10h32"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
+    <svg class="corner br" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 42V2h40M10 42V10h32"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
+
+    <div class="moon">
+      <svg width="30" height="30" viewBox="0 0 30 30"><path d="M19 4a11 11 0 1 0 7 19.5A9 9 0 0 1 19 4z" fill="#c29a52"/><path d="M22 9l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#5f7f64"/></svg>
+    </div>
+    <p class="bism" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p class="eyebrow" id="evEyebrow"></p>
+    <h1 id="evName"></h1>
+    <div class="divider"><i></i><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="currentColor"/></svg><i></i></div>
+    <p class="lead" id="evMsg"></p>
+
+    <div class="info">
+      <div class="tile">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></div>
+        <div><small>Date &amp; Time</small><strong id="evDate"></strong><span id="evTime"></span></div>
+      </div>
+      <div class="tile">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><small>Venue</small><strong id="evPlace"></strong><span id="evAddr"></span></div>
+      </div>
+      <div class="tile" id="notesTile">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.100-1.900z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.800-1.800-.7 1.800-.7z"/></svg></div>
+        <div><small>Notes</small><strong id="evNotes"></strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== RSVP form ===== -->
+  <form class="card" id="form" autocomplete="off">
+    <h2>Kindly Confirm Your Attendance</h2>
+
+    <label for="name">Guest name <span class="req">*</span></label>
+    <input id="name" maxlength="80" required placeholder="Your full name">
+
+    <label>Will you join us?</label>
+    <div class="choices">
+      <label><input type="radio" name="status" value="yes" checked>✓ Yes</label>
+      <label><input type="radio" name="status" value="maybe">? Maybe</label>
+      <label><input type="radio" name="status" value="no">✗ Can't</label>
+    </div>
+
+    <div class="row" id="party">
+      <div><label for="adults">Adults</label><select id="adults"></select></div>
+      <div><label for="kids">Children</label><select id="kids"></select></div>
+    </div>
+
+    <label for="note">Message</label>
+    <textarea id="note" rows="3" maxlength="400"></textarea>
+    <p class="note">Your presence and blessings are the greatest gifts we could ask for. Kindly, no gifts are necessary — having you celebrate with us is more than enough!</p>
+
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" id="send">Send RSVP</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <div class="card done hide" id="done">
+    <h2>JazakAllahu khayran!</h2>
+    <p id="doneMsg">Your RSVP has been received.</p>
+    <button class="link" id="again" type="button">Submit another RSVP</button>
+  </div>
+
+</div>
+
+<script>
+// ================= EDIT THESE =================
+const API_URL = 'https://script.google.com/macros/s/AKfycbzdGv7YhU72W1bEmEn6407PLxAyshGDGOHMURj_mMa2-ibPXUt38lDJHio-7vzmzIGm/exec';   // paste your Apps Script Web app URL here
+
+const EVENT = {
+  eyebrow: 'You are warmly invited to the Aqiqah celebration of',
+  name:    'Syed Irtaza Ali',
+  message: 'Alhamdulillah! With grateful hearts, we joyfully invite you and your family to join us for dinner, prayers, and celebration as we welcome our precious blessing.',
+  date:    'Friday, January 29, 2027',
+  time:    '6:30 PM',
+  place:   'Southside Community Center',
+  address: '10080 Beach Blvd., Jacksonville, FL 32246',
+  notes:   'Please RSVP ASAP.'         // set to '' to hide the Notes card
+};
+// ==============================================
+
+const $ = id => document.getElementById(id);
+$('evEyebrow').textContent = EVENT.eyebrow;
+$('evName').textContent = EVENT.name;
+$('evMsg').textContent = EVENT.message;
+$('evDate').textContent = EVENT.date;
+$('evTime').textContent = EVENT.time;
+$('evPlace').textContent = EVENT.place;
+$('evAddr').textContent = EVENT.address;
+$('evNotes').textContent = EVENT.notes;
+if (!EVENT.notes) $('notesTile').classList.add('hide');
+document.title = 'Aqiqah Celebration of ' + EVENT.name;
+
+for (let i = 1; i <= 10; i++) $('adults').add(new Option(i, i));
+for (let i = 0; i <= 10; i++) $('kids').add(new Option(i, i));
+document.querySelectorAll('input[name=status]').forEach(r =>
+  r.onchange = () => $('party').classList.toggle('hide', document.querySelector('input[name=status]:checked').value === 'no'));
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('err').textContent = '';
+  if (!$('name').value.trim()) { $('name').focus(); return; }
+  if (!API_URL) { $('err').textContent = 'Setup needed: add your Apps Script URL to API_URL in this file.'; return; }
+  const status = document.querySelector('input[name=status]:checked').value;
+  $('send').disabled = true; $('send').textContent = 'Sending…';
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // plain text avoids CORS preflight
+      body: JSON.stringify({
+        name: $('name').value, status,
+        adults: $('adults').value, kids: $('kids').value,
+        note: $('note').value, website: $('website').value
+      })
+    });
+    const r = await res.json();
+    if (!r.ok) throw new Error(r.error || 'Something went wrong.');
+    $('doneMsg').textContent = status === 'no'
+      ? 'Thank you for letting us know. You will be in our du\'as.'
+      : (r.updated ? 'Your RSVP has been updated.' : 'Your RSVP has been received. We look forward to celebrating with you!');
+    $('form').classList.add('hide'); $('done').classList.remove('hide');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    $('err').textContent = err.message && err.message !== 'Failed to fetch'
+      ? err.message : 'Could not send your RSVP. Please check your connection and try again.';
+  }
+  $('send').disabled = false; $('send').textContent = 'Send RSVP';
+};
+
+$('again').onclick = () => {
+  $('form').reset(); $('party').classList.remove('hide');
+  $('done').classList.add('hide'); $('form').classList.remove('hide');
+};
+</script>
+</body>
+</html>
