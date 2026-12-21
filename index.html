@@ -48,7 +48,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);border-col
 .choices label{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;font-weight:600;background:var(--paper)}
 .choices input{display:none}
 .choices label:has(input:checked){background:var(--sage);color:#fff;border-color:var(--sage)}
-.note{margin:12px 0 0;padding:14px 16px;background:var(--soft);border-radius:14px;color:var(--sage-d);font-size:.9rem;font-style:italic;text-align:center}
+.note{margin:14px 0 0;text-align:left}
+.note p{margin:0;color:var(--ink);font-size:1rem;line-height:1.5;font-weight:500}
 button{background:var(--sage);color:#fff;border:0;border-radius:999px;padding:15px 26px;font:700 1rem "Plus Jakarta Sans",sans-serif;cursor:pointer;margin-top:22px;width:100%}
 button:hover{background:var(--sage-d)}button:disabled{opacity:.5}
 .err{color:#b9776b;font-weight:600;margin-top:10px;text-align:center}
@@ -66,7 +67,7 @@ button:hover{background:var(--sage-d)}button:disabled{opacity:.5}
 <div class="wrap">
 
   <!-- ===== Invitation ===== -->
-  <header class="invite">
+  <header class="invite" id="invite">
     <svg class="corner tl" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 42V2h40M10 42V10h32"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
     <svg class="corner tr" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 42V2h40M10 42V10h32"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
     <svg class="corner bl" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 42V2h40M10 42V10h32"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
@@ -101,7 +102,7 @@ button:hover{background:var(--sage-d)}button:disabled{opacity:.5}
   <form class="card" id="form" autocomplete="off">
     <h2>Kindly Confirm Your Attendance</h2>
 
-    <label for="name">Guest name <span class="req">*</span></label>
+    <label for="name">Guest Name <span class="req">*</span></label>
     <input id="name" maxlength="80" required placeholder="Your full name">
 
     <label>Will you join us?</label>
@@ -116,9 +117,12 @@ button:hover{background:var(--sage-d)}button:disabled{opacity:.5}
       <div><label for="kids">Children</label><select id="kids"></select></div>
     </div>
 
-    <label for="note">Message</label>
+    <label for="note">Message<small> (Optional)</small></label>
     <textarea id="note" rows="3" maxlength="400"></textarea>
-    <p class="note">Your presence and blessings are the greatest gifts we could ask for. Kindly, no gifts are necessary — having you celebrate with us is more than enough!</p>
+    <div class="tile note">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></div>
+      <div><p>Your presence and blessings are the greatest gifts we could ask for. Kindly, no gifts are necessary — having you celebrate with us is more than enough!</p></div>
+    </div>
 
     <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" id="send">Send RSVP</button>
@@ -128,7 +132,6 @@ button:hover{background:var(--sage-d)}button:disabled{opacity:.5}
   <div class="card done hide" id="done">
     <h2>JazakAllahu khayran!</h2>
     <p id="doneMsg">Your RSVP has been received.</p>
-    <button class="link" id="again" type="button">Submit another RSVP</button>
   </div>
 
 </div>
@@ -188,7 +191,7 @@ $('form').onsubmit = async e => {
     $('doneMsg').textContent = status === 'no'
       ? 'Thank you for letting us know. You will be in our du\'as.'
       : (r.updated ? 'Your RSVP has been updated.' : 'Your RSVP has been received. We look forward to celebrating with you!');
-    $('form').classList.add('hide'); $('done').classList.remove('hide');
+    $('invite').classList.add('hide'); $('form').classList.add('hide'); $('done').classList.remove('hide');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {
     $('err').textContent = err.message && err.message !== 'Failed to fetch'
@@ -197,10 +200,6 @@ $('form').onsubmit = async e => {
   $('send').disabled = false; $('send').textContent = 'Send RSVP';
 };
 
-$('again').onclick = () => {
-  $('form').reset(); $('party').classList.remove('hide');
-  $('done').classList.add('hide'); $('form').classList.remove('hide');
-};
 </script>
 </body>
 </html>
